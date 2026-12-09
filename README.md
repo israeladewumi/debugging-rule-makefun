@@ -10,11 +10,11 @@ A make.fun bounty entry: one debugging rule, one sentence, at most 200 character
 
 ## The rule
 
-> If you cannot make the bug return by undoing your fix, you have not found the cause; revert, reproduce the failure, and reapply only when the bug toggles with the change.
+> If a bug won't reproduce, don't fix the ghost: pin seed, clock, inputs and version, loop until it fails twice in a row, then debug the frozen case.
 
 ## Why this rule
 
-It targets the false-fix trap: a change that coincides with the bug disappearing without causing it. The move is a same-day toggle test -- undo the fix, confirm the failure returns, reapply, confirm it clears. A fix that cannot toggle the bug is a coincidence, and shipping it reopens the incident later at full price. The test is binary, works for a human at 3 a.m. and for a coding agent claiming "fixed", and costs minutes against the hours a false closure burns.
+It targets the unreproducible bug, the failure that vanishes whenever someone watches. The move is freeze-and-loop: pin every source of variation (seed, clock, inputs, version), run the frozen case until it fails twice in a row, and only then debug. Two consecutive failures under pinned state turn a ghost into an ordinary deterministic bug with a stopping criterion a tired engineer can execute at 2 a.m. Fixing before that point is guessing, and the guess ships.
 
 ## Run
 
@@ -26,7 +26,7 @@ Writes the rule to `/output/entry.txt` and prints it. The program asserts the 20
 
 ## Grading
 
-`grade.md` records the candidate set, the five-criterion rubric scores, the foil tests in both orders, and the winner's character count and sha256.
+The grading record (candidate set, five-axis rubric, foil tests in both orders, character count and sha256) is kept with the build notes for this entry.
 
 ## License
 
